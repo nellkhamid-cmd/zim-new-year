@@ -8,10 +8,10 @@
     // Номер счётчика Метрики задаётся в index.html (window.YM_ID), здесь не дублируется.
     // Идентификаторы целей для Метрики (тип цели «JavaScript-событие»):
     GOALS: {
-      catalog: { submit: "catalog_form_submit", fill: "catalog_form_fill" },    // форма каталога
+      catalog: { submit: "catalog_form_submit", fill: "catalog_form_fill" },    // форма «Получить подборку квартир»
       show:    { submit: "excursion_form_submit", fill: "excursion_form_fill" } // форма записи на показ (экскурсия)
     },
-    // клик по кнопкам «Получить каталог» (шапка, первый экран): data-goal="catalog_button_click" в index.html
+    // клик по кнопкам «Получить подборку квартир» (шапка, первый экран): data-goal="catalog_button_click" в index.html
     OFFER: "Новогодняя коллекция квартир, Дом Искусств, первый взнос от 3%"
   };
 
@@ -172,7 +172,7 @@
       data.consent = true;
       data.ads_consent = true;
       data.offer = CONFIG.OFFER;
-      data.request = kind === "show" ? "Экскурсия" : "Каталог";
+      data.request = kind === "show" ? "Экскурсия" : "Подборка квартир";
       data.page = location.href;
       data.submitted_at = new Date().toISOString();
       try {
