@@ -69,6 +69,7 @@
 
   /* ---------- Формы ---------- */
   const params = new URLSearchParams(location.search);
+  const loadedAt = Date.now(); // для time-trap: сервер отклоняет заявки, отправленные слишком быстро
   const digits = (v) => v.replace(/\D/g, "");
   const formatPhone = (v) => {
     let n = digits(v);
@@ -94,7 +95,7 @@
     /* «Заполнение формы»: один раз, когда посетитель начал вводить данные или отметил согласие */
     let filled = false;
     const onFill = (e) => {
-      if (filled || !e.isTrusted || e.target.type === "hidden") return;
+      if (filled || !e.isTrusted || e.target.type === "hidden" || e.target.name === "company") return;
       filled = true;
       goal(CONFIG.GOALS[kind] && CONFIG.GOALS[kind].fill);
     };
@@ -162,6 +163,12 @@
       if (bad) { bad.focus(); return; }
       const btn = form.querySelector('[type="submit"]');
       if (btn.getAttribute("aria-busy") === "true") return; // заявка уже отправляется: без этого повторный Enter создаёт дубль
+      if (form.elements.company.value) {
+        // honeypot заполнен — это бот: имитируем успех, ничего не отправляем и цель не засчитываем
+        form.hidden = true;
+        success.hidden = false;
+        return;
+      }
       if (!CONFIG.FORM_ENDPOINT) {
         status.textContent = "Отправка заявок пока не подключена. Данные не отправлены.";
         return;
@@ -175,6 +182,7 @@
       data.request = kind === "show" ? "Экскурсия" : "Подборка квартир";
       data.page = location.href;
       data.submitted_at = new Date().toISOString();
+      data.elapsed_ms = Date.now() - loadedAt; // время от загрузки страницы до отправки — для time-trap на сервере
       try {
         const res = await fetch(CONFIG.FORM_ENDPOINT, {
           method: "POST", headers: { "Content-Type": "application/json" },

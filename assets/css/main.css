@@ -122,6 +122,8 @@ a { color: inherit; }
 
 
 .nowrap { white-space:nowrap; }
+/* Honeypot: невидимое поле-ловушка для ботов, люди его не видят и не заполняют */
+.hp { position:absolute; left:-9999px; top:0; width:1px; height:1px; opacity:0; pointer-events:none; }
 h2 .q { text-wrap:balance; }
 
 /* Первый экран */
