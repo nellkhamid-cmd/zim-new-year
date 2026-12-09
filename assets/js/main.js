@@ -145,7 +145,7 @@
         [name, name.value.trim().length >= 2],
         [phone, digits(phone.value).replace(/^7/, "").length === 10]
       ];
-      if (email) checks.push([email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())]);
+      if (email) checks.push([email, email.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())]);
       checks.push([consent, consent.checked], [ads, ads.checked]);
       let first = null;
       checks.forEach(([el, ok]) => {
